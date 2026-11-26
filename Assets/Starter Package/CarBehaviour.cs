@@ -24,6 +24,10 @@ public class CarBehaviour : MonoBehaviour
 {
     public ReticleBehaviour Reticle;
     public float Speed = 1.2f;
+    public int points = 0;
+
+    public delegate void ObjectCollisionHandler(int points);
+    public static event ObjectCollisionHandler OnObjectCollision;
 
     private void Update()
     {
@@ -45,6 +49,21 @@ public class CarBehaviour : MonoBehaviour
         var Package = other.GetComponent<PackageBehaviour>();
         if (Package != null)
         {
+            if (OnObjectCollision != null)
+            {
+                points++;
+                OnObjectCollision(points);
+            }
+            Destroy(other.gameObject);
+        }
+        var Spider = other.GetComponent<SpiderBehaviour>();
+        if (Spider != null)
+        {
+            if (OnObjectCollision != null)
+            {
+                points--;
+                OnObjectCollision(points);
+            }
             Destroy(other.gameObject);
         }
     }
