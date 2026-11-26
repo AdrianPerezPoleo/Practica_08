@@ -197,7 +197,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpiderSpawner
   DrivingSurfaceManager: {fileID: 1964602098}
   Spider: {fileID: 0}
-  SpiderPrefab: {fileID: 100064, guid: 17f2f54fedc2dd246828d6a328855293, type: 3}
+  SpiderPrefab: {fileID: 8187015543198388644, guid: 6b12735268a70114186cb0ea66d06763, type: 3}
 --- !u!1 &730769970
 GameObject:
   m_ObjectHideFlags: 0
